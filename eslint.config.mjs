@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Installed Claude skills ship their own scripts; they are not site code.
+    ".claude/**",
   ]),
 ]);
 
