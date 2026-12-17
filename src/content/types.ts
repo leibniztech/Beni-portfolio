@@ -40,8 +40,9 @@ export type NavItem = {
 
 /** Heading copy for one section. */
 export type SectionCopy = {
-  eyebrow?: string;
   title: string;
+  /** One word of the title, set in the accent italic. Must appear in the title. */
+  emphasis?: string;
   intro?: string;
 };
 
@@ -49,6 +50,8 @@ export type SectionCopy = {
 export type Profile = {
   fullName: string;
   headline: string;
+  /** Short names, shown on the band under the hero. */
+  focusAreas: string[];
   introduction: string;
   about: string[];
   location: string;
@@ -149,6 +152,29 @@ export type Contact = {
   links: Link[];
 };
 
+/** Small interface strings: buttons, badges and labels around the content. */
+export type UiLabels = {
+  present: string;
+  /** Screen-reader note on links that open a new tab. */
+  newTab: string;
+  backToTop: string;
+  hero: { projectsCta: string; introCta: string; focusLabel: string };
+  about: { videoTitle: string; videoFallback: string };
+  experienceType: Record<ExperienceItem["type"], string>;
+  projects: {
+    filterLabel: string;
+    all: string;
+    tags: Record<ProjectTag, string>;
+    code: string;
+    demo: string;
+    empty: string;
+  };
+  leadership: { impact: string };
+  certifications: { earned: string; expires: string; credential: string };
+  blog: { minutesRead: string; readPost: string };
+  contact: { emailCta: string };
+};
+
 export type Site = {
   meta: { title: string; description: string };
   skipLink: string;
@@ -165,4 +191,5 @@ export type Site = {
   blog: BlogPost[];
   contact: Contact;
   footer: { note: string };
+  labels: UiLabels;
 };

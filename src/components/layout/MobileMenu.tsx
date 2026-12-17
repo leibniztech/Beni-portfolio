@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem, Site } from "@/content/types";
+import { sectionOf, useActiveSection } from "@/lib/useActiveSection";
 
 type Props = {
   items: NavItem[];
@@ -12,7 +13,9 @@ type Props = {
 export function MobileMenu({ items, labels }: Props) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
+  const active = useActiveSection();
 
   useEffect(() => {
     if (!open) return;
@@ -22,12 +25,26 @@ export function MobileMenu({ items, labels }: Props) {
         buttonRef.current?.focus();
       }
     }
+    function onPointerDown(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    // Past lg the desktop nav takes over, so a menu left open would be stranded.
+    const wide = window.matchMedia("(min-width: 64rem)");
+    function onWide(event: MediaQueryListEvent) {
+      if (event.matches) setOpen(false);
+    }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div ref={rootRef} className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -35,7 +52,7 @@ export function MobileMenu({ items, labels }: Props) {
         aria-controls={panelId}
         aria-label={open ? labels.menuClose : labels.menuOpen}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-11 items-center justify-center rounded-md hover:bg-surface"
+        className="flex size-11 items-center justify-center rounded-full border border-foreground bg-background transition-transform duration-180 ease-out-soft active:scale-90"
       >
         <svg
           aria-hidden="true"
@@ -58,20 +75,32 @@ export function MobileMenu({ items, labels }: Props) {
         id={panelId}
         aria-label={labels.primary}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-background"
+        className="absolute inset-x-0 top-full border-b border-border bg-background motion-safe:animate-drop"
       >
         <ul className="flex flex-col px-6 py-2">
-          {items.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 text-muted hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {items.map((item) => {
+            const current = active === sectionOf(item.href);
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  aria-current={current ? "location" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center gap-3 py-3 font-medium transition-colors duration-180 hover:text-foreground ${
+                    current ? "text-foreground" : "text-muted"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 rounded-full bg-accent transition-opacity duration-180 ${
+                      current ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

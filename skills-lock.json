@@ -7,11 +7,25 @@
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
     },
+    "emilkowalski-motion": {
+      "commit": "a23b2a34d55db8ffc1159d877993c630c1f55f5f",
+      "computedHash": "3a78f9b66dd9e95a592e24000185dff1c15ea5e1ae512e5f14ac3c76d3469d68",
+      "skillPath": "skills/emilkowalski-motion/SKILL.md",
+      "source": "nexu-io/open-design",
+      "sourceType": "github"
+    },
     "futuristic": {
       "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
       "computedHash": "ddd2c8703b629f1af180279be1953af2664e98bedc6d87ca13bcb0089a693fb4",
       "skillPath": "skills/futuristic/SKILL.md",
       "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "ff6a9cdd74d1fb27fd7986504fb6d4ec95e1a87a",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
       "sourceType": "github"
     }
   },

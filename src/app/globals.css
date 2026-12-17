@@ -1,37 +1,88 @@
 @import "tailwindcss";
 
 /*
- * Design tokens.
+ * Design tokens. Components only use these names (bg-background, text-muted,
+ * bg-ochre, ease-out-soft...), so a palette change happens here and nowhere else.
  *
- * TEMPORARY VALUES: the portfolio-design skill is not installed yet, and it
- * owns the palette and fonts. These are neutral grays and system fonts so
- * the structure works now. Only the values change later; the token names
- * (and every class that uses them, e.g. bg-background, text-muted) stay.
+ * The six "tone" colors are light on purpose: dark ink text stays readable on
+ * every one of them. White text goes only on --color-accent.
  */
 @theme {
-  /* Color */
-  --color-background: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-foreground: #171717;
-  --color-muted: #525252;
-  --color-border: #e5e5e5;
-  --color-accent: #171717;
+  /* Color: base. Warm paper, warm ink, one terracotta accent. */
+  --color-background: #fbf8f3;
+  --color-surface: #f3ece2;
+  --color-foreground: #221d18;
+  --color-muted: #5e564c;
+  --color-border: #e6ddd0;
+  --color-accent: #b4532a;
   --color-accent-foreground: #ffffff;
+  --color-card: #ffffff;
 
-  /* Type */
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Color: tones, one per section. Soft earth tints that sit under ink text. */
+  --color-sand: #dccab0;
+  --color-clay: #e8a58a;
+  --color-ochre: #e9c46a;
+  --color-sage: #a8c3a0;
+  --color-dusk: #a7bfd6;
+  --color-rose: #e6b2a6;
+
+  /* Type: the families come from next/font in layout.tsx */
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Layout */
   --container-content: 72rem;
   --spacing-header: 4rem;
   --spacing-section: 6rem;
+
+  /*
+   * Motion: one easing for everything. Controls use duration-180;
+   * entrances use animate-rise (600ms) so they never hold up reading.
+   */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 600ms var(--ease-out-soft) both;
+  --animate-drop: drop 200ms var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/*
+ * Fades a block in as it scrolls into view, driven by the scroll position
+ * instead of JavaScript. Browsers without scroll timelines, and visitors who
+ * ask for less motion, just see the content in place.
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 @layer base {
+  :root {
+    /* Each Section overrides this with its own tone. */
+    --tone: var(--color-sand);
+  }
+
   html {
-    /* Keeps section headings visible below the sticky header. */
-    scroll-padding-top: var(--spacing-header);
+    /* Lands section headings with some air below the sticky header, not flush under it. */
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -46,8 +97,24 @@
     font-family: var(--font-sans);
   }
 
+  /* Avoids one-word last lines in paragraphs and balances headings. */
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-ochre);
+    color: var(--color-foreground);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }

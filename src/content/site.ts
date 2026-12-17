@@ -22,7 +22,7 @@ export const site: Site = {
     { label: "Education", href: "#education" },
     { label: "Certifications", href: "#certifications" },
     { label: "Blog", href: "#blog" },
-    { label: "Contacts", href: "#contact" },
+    { label: "Contact", href: "#contact" },
   ],
 
   navLabels: {
@@ -32,7 +32,10 @@ export const site: Site = {
   },
 
   sections: {
-    hero: { title: "[HERO HEADLINE]" },
+    hero: {
+      title: "Building in software, AI, cloud and security.",
+      emphasis: "security",
+    },
     about: { title: "About" },
     experience: { title: "Experience" },
     projects: { title: "Projects" },
@@ -41,12 +44,13 @@ export const site: Site = {
     education: { title: "Education" },
     certifications: { title: "Certifications" },
     blog: { title: "Blog" },
-    contact: { title: "Contacts" },
+    contact: { title: "Contact" },
   },
 
   profile: {
     fullName: "Beni-serge T.Boubote",
-    headline: "[HEADLINE]",
+    headline: "IT student at Ensign College / BYU-Pathway",
+    focusAreas: ["Software engineering", "AI", "Cloud", "Cybersecurity"],
     introduction: "[INTRODUCTION]",
     about: ["[ABOUT PARAGRAPH]"],
     location: "[LOCATION]",
@@ -61,31 +65,31 @@ export const site: Site = {
   experience: [
     {
       role: "TechLab and Technology assistant",
-      organization: "Global education center (Byu-pathway) brazzaville",
+      organization: "Global Education Center (BYU-Pathway), Brazzaville",
       type: "job",
       start: "[START]",
       end: "present",
       description:
-        "supporting the daily operations of the TechLab and the center by providing technical assistance, maintaining computer systems and technology resources, mentoring students, assisting with academic and technology-related projects, managing equipment and inventory, processing orders, and helping create an effective learning environment for the GEC community.",
+        "I support the daily operations of the TechLab and the center. I give technical help, maintain the computers and other technology, mentor students and help with academic and technology projects. I also manage equipment and inventory and process orders.",
     },
     {
       role: "Technical support volunteer",
-      organization: "The lord’s hands foundation",
+      organization: "The Lord’s Hands Foundation",
       type: "volunteering",
       start: "[START]",
       end: "present",
       description:
-        "I work closely with the Lord’s Hands Foundation representative, assisting with the coordination and execution of donation distribution campaigns. I provide IT and technical support before, during, and after distributions, including preparing and configuring donated laptops, troubleshooting technical issues, and assisting beneficiaries with technology-related needs. Through this role, I contribute to the foundation’s mission of expanding access to technology and educational opportunities.",
+        "I work with the foundation’s representative to coordinate and run donation campaigns. Before, during and after each distribution I handle the IT side: I prepare and configure the donated laptops, fix technical problems and help recipients with their technology questions.",
     },
   ],
 
   projects: [
     {
-      name: "Beni Portofolio",
+      name: "Beni Portfolio",
       summary:
         "My personal portfolio website built with Next.js, TypeScript and Claude Code.",
       tag: "web",
-      stack: ["Next.js", "typescript", "Tailwind CSS"],
+      stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       githubUrl: "https://github.com/leibniztech/Beni-portfolio.git",
     },
   ],
@@ -149,4 +153,36 @@ export const site: Site = {
   },
 
   footer: { note: "[FOOTER NOTE]" },
+
+  labels: {
+    present: "Present",
+    newTab: "(opens in a new tab)",
+    backToTop: "Back to top",
+    hero: {
+      projectsCta: "View projects",
+      introCta: "Watch my intro",
+      focusLabel: "Focus areas",
+    },
+    about: {
+      videoTitle: "Intro video",
+      videoFallback: "Your browser can't play this video.",
+    },
+    experienceType: { job: "Job", volunteering: "Volunteering" },
+    projects: {
+      filterLabel: "Filter projects by tag",
+      all: "All",
+      tags: { web: "Web" },
+      code: "View code",
+      demo: "Live demo",
+      empty: "No projects with this tag yet.",
+    },
+    leadership: { impact: "Impact" },
+    certifications: {
+      earned: "Earned",
+      expires: "Expires",
+      credential: "View credential",
+    },
+    blog: { minutesRead: "min read", readPost: "Read post" },
+    contact: { emailCta: "Email me" },
+  },
 };
