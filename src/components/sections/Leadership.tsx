@@ -21,7 +21,11 @@ export function Leadership() {
               <p className="text-xs font-semibold tracking-wide text-muted uppercase">
                 {labels.leadership.impact}
               </p>
-              <p className="mt-1 font-medium">{item.impact}</p>
+              <ul className="mt-2 list-disc space-y-2 pl-5 font-medium marker:text-(--tone)">
+                {item.impact.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
           </Card>
         ))}

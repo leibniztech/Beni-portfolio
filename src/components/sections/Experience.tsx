@@ -34,6 +34,13 @@ export function Experience() {
             <h3 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">{item.role}</h3>
             <p className="font-medium text-muted">{item.organization}</p>
             <p className="mt-3 max-w-prose leading-relaxed text-muted">{item.description}</p>
+            {item.highlights && item.highlights.length > 0 && (
+              <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-(--tone)">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>

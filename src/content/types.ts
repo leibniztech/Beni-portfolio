@@ -76,6 +76,8 @@ export type ExperienceItem = {
   /** "present" when Notion's Current box is ticked. */
   end: MonthText | "present";
   description: string;
+  /** The bullet points under the description in Notion. */
+  highlights?: string[];
   photos?: Img[];
 };
 
@@ -106,7 +108,8 @@ export type LeadershipItem = {
   start: MonthText;
   end: MonthText | "present";
   description: string;
-  impact: string;
+  /** The bullet points in Notion's Impact field. */
+  impact: string[];
   photos?: Img[];
   videoUrl?: string;
 };

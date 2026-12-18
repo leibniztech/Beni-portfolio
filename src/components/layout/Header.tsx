@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { visibleNav } from "@/lib/sections";
 import { Container } from "@/components/ui/Container";
 import { DesktopNav } from "./DesktopNav";
 import { MobileMenu } from "./MobileMenu";
@@ -11,9 +12,9 @@ export function Header() {
           {site.profile.fullName}
         </a>
 
-        <DesktopNav items={site.nav} label={site.navLabels.primary} />
+        <DesktopNav items={visibleNav} label={site.navLabels.primary} />
 
-        <MobileMenu items={site.nav} labels={site.navLabels} />
+        <MobileMenu items={visibleNav} labels={site.navLabels} />
       </Container>
     </header>
   );

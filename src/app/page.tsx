@@ -9,6 +9,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Leadership } from "@/components/sections/Leadership";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { isShown } from "@/lib/sections";
 
 /** The single page, sections in the order set in CLAUDE.md. */
 export default function Home() {
@@ -22,8 +23,8 @@ export default function Home() {
         <Skills />
         <Leadership />
         <Education />
-        <Certifications />
-        <Blog />
+        {isShown("certifications") && <Certifications />}
+        {isShown("blog") && <Blog />}
         <Contact />
       </main>
       <Footer />
