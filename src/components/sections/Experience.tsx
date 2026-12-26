@@ -16,7 +16,7 @@ export function Experience() {
     <Section id="experience">
       <ol className="mt-12 space-y-12 border-l-2 border-foreground pl-7 md:pl-10">
         {experience.map((item) => (
-          <li key={`${item.role}-${item.organization}`} className="reveal relative">
+          <li key={`${item.role}-${item.organization}`} className="relative">
             {/* Centered on the 2px line: padding + 1px half-line + 9px half-dot. */}
             <span
               aria-hidden="true"

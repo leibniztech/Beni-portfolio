@@ -1,4 +1,4 @@
-# Beni-serge T.Boubote: Portfolio
+# Beni-serge Tiabatantou Boubote: Portfolio
 
 Single-page personal portfolio. Next.js (App Router), TypeScript, Tailwind CSS v4.
 

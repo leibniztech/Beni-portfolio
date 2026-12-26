@@ -16,7 +16,7 @@ export function Skills() {
                   className="flex items-center justify-between gap-4 py-3 font-medium"
                 >
                   <span>{skill.name}</span>
-                  <span className="rounded-full border-2 border-foreground bg-(--tone) px-2.5 py-0.5 text-xs font-semibold">{skill.level}</span>
+                  <span className="shrink-0 text-sm font-normal text-muted">{skill.level}</span>
                 </li>
               ))}
             </ul>

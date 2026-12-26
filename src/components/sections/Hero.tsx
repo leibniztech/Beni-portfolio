@@ -1,38 +1,27 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
-import { PlaceholderBox } from "@/components/ui/PlaceholderBox";
 import { TextLink } from "@/components/ui/TextLink";
 import { isPlaceholder } from "@/lib/content";
 
 /* One entrance for the whole hero: blocks rise 80ms apart, done in under a second. */
 const rise = "motion-safe:animate-rise";
 
-/** Splits the title around its emphasis word so that word can be styled. */
-function splitTitle(title: string, emphasis?: string): [string, string, string] {
-  const at = emphasis ? title.lastIndexOf(emphasis) : -1;
-  if (!emphasis || at < 0) return [title, "", ""];
-  return [title.slice(0, at), emphasis, title.slice(at + emphasis.length)];
-}
-
 export function Hero() {
   const { profile, labels } = site;
-  const [before, emphasis, after] = splitTitle(
-    site.sections.hero.title,
-    site.sections.hero.emphasis,
-  );
+  // Without a portrait the text takes the full width; the arch never shows empty.
+  const hasPhoto = !isPlaceholder(profile.photo.src);
+  const hasIntro = !isPlaceholder(profile.introVideo.src);
 
   return (
     <section id="hero" aria-labelledby="hero-heading" className="mb-16 bg-surface pt-16 pb-10 md:pt-24 md:pb-0">
-      <Container className="grid items-end gap-14 md:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <Container className={hasPhoto ? "grid items-end gap-14 md:grid-cols-[1.3fr_1fr] lg:gap-20" : ""}>
         <div className="md:pb-10">
           <h1
             id="hero-heading"
             className={`font-display text-5xl leading-[1.02] font-normal tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem] ${rise}`}
           >
-            {before}
-            {emphasis && <em className="text-accent">{emphasis}</em>}
-            {after}
+            {site.sections.hero.title}
           </h1>
           <p className={`mt-8 text-lg font-medium ${rise} [animation-delay:80ms]`}>
             {profile.headline}
@@ -44,33 +33,33 @@ export function Hero() {
             <TextLink href="#projects" variant="primary">
               {labels.hero.projectsCta}
             </TextLink>
-            <TextLink href="#about" variant="secondary">
-              {labels.hero.introCta}
-            </TextLink>
+            {hasIntro && (
+              <TextLink href="#about" variant="secondary">
+                {labels.hero.introCta}
+              </TextLink>
+            )}
           </div>
         </div>
 
         {/* The arch is this style's signature; a terracotta outline echoes it behind the photo. */}
-        <div className={`relative mx-auto w-60 sm:w-72 md:mx-0 md:w-full ${rise} [animation-delay:120ms]`}>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -translate-x-4 -translate-y-4 rounded-t-[50%_40%] rounded-b-2xl border border-accent"
-          />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[50%_40%] rounded-b-2xl bg-card">
-            {isPlaceholder(profile.photo.src) ? (
-              <PlaceholderBox label={profile.photo.src} className="size-full" />
-            ) : (
+        {hasPhoto && (
+          <div className={`relative mx-auto w-60 sm:w-72 md:mx-0 md:w-full ${rise} [animation-delay:120ms]`}>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -translate-x-4 -translate-y-4 rounded-t-[50%_40%] rounded-b-2xl border border-accent"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[50%_40%] rounded-b-2xl bg-card">
               <Image
                 src={profile.photo.src}
                 alt={profile.photo.alt}
                 fill
-                priority
+                preload
                 sizes="(min-width: 1024px) 28rem, (min-width: 768px) 40vw, 18rem"
                 className="object-cover"
               />
-            )}
+            </div>
           </div>
-        </div>
+        )}
       </Container>
 
       {/*

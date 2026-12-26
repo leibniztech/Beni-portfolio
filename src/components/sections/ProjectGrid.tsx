@@ -64,17 +64,27 @@ export function ProjectGrid({ projects, labels }: Props) {
       ) : (
         <ul className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => {
-            // The corner arrow opens the demo when there is one, else the code.
-            const hasDemo = !isPlaceholder(project.demoUrl);
-            const cornerHref = hasDemo ? project.demoUrl : project.githubUrl;
-            const cornerLabel = `${hasDemo ? labels.demo : labels.code}: ${project.name} (${site.labels.newTab})`;
+            const links = [
+              { href: project.videoUrl, label: labels.video },
+              { href: project.demoUrl, label: labels.demo },
+              { href: project.githubUrl, label: labels.code },
+            ].flatMap(({ href, label }) =>
+              href && !isPlaceholder(href) ? [{ href, label }] : [],
+            );
+            // The corner arrow repeats the best link: video, then demo, then code.
+            const [main] = links;
             return (
               <Card
                 key={project.name}
                 variant="notched"
                 className="flex flex-col"
               >
-                <NotchCorner href={cornerHref} label={cornerLabel} />
+                {main && (
+                  <NotchCorner
+                    href={main.href}
+                    label={`${main.label}: ${project.name} (${site.labels.newTab})`}
+                  />
+                )}
                 <p className="self-start rounded-full border-2 border-foreground bg-(--tone) px-2.5 py-0.5 text-xs font-semibold">
                   {labels.tags[project.tag]}
                 </p>
@@ -92,16 +102,13 @@ export function ProjectGrid({ projects, labels }: Props) {
                     </li>
                   ))}
                 </ul>
-                {(project.githubUrl || project.demoUrl) && (
-                  <div className="mt-auto flex gap-5 pt-6 text-sm">
-                    {project.githubUrl && (
-                      <TextLink href={project.githubUrl}>
-                        {labels.code}
+                {links.length > 0 && (
+                  <div className="mt-auto flex flex-wrap gap-x-5 pt-6 text-sm">
+                    {links.map((link) => (
+                      <TextLink key={link.label} href={link.href}>
+                        {link.label}
                       </TextLink>
-                    )}
-                    {project.demoUrl && (
-                      <TextLink href={project.demoUrl}>{labels.demo}</TextLink>
-                    )}
+                    ))}
                   </div>
                 )}
               </Card>

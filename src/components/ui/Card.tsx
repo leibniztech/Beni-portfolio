@@ -21,7 +21,7 @@ export function Card({ children, className = "", variant = "plain" }: Props) {
       ? "relative bg-surface"
       : "border border-border bg-card";
   return (
-    <li className={`reveal rounded-2xl p-7 ${look} ${className}`}>
+    <li className={`rounded-2xl p-7 ${look} ${className}`}>
       {children}
     </li>
   );

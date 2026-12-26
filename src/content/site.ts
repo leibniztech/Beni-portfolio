@@ -7,9 +7,9 @@ import type { Site } from "./types";
  */
 export const site: Site = {
   meta: {
-    title: "Beni-serge T.Boubote",
+    title: "Beni-serge Tiabatantou Boubote",
     description:
-      "Portfolio of Beni-serge T.Boubote, an Information Technology student, TechLab Assistant and founder of the Cybersecurity and AI Club in Brazzaville.",
+      "Portfolio of Beni-serge Tiabatantou Boubote, an Information Technology student, TechLab Assistant and founder of the Cybersecurity and AI Club in Brazzaville.",
   },
 
   skipLink: "Skip to content",
@@ -34,8 +34,7 @@ export const site: Site = {
 
   sections: {
     hero: {
-      title: "Building in software, AI, cloud and security.",
-      emphasis: "security",
+      title: "I make technology work for more people.",
     },
     about: { title: "About" },
     experience: { title: "Experience" },
@@ -54,11 +53,10 @@ export const site: Site = {
       "Information Technology Student | TechLab Assistant | Founder, Cybersecurity & AI Club",
     focusAreas: ["Software engineering", "AI", "Cloud", "Cybersecurity"],
     introduction:
-      "I'm an Information Technology student and community leader who keeps technology running, fixes it fast when it breaks, and uses technology to serve people and help others learn.",
+      "I keep a student TechLab running in Brazzaville and lead the cybersecurity and AI club I founded.",
     about: [
-      "My purpose is to make technology work for more people.",
       "I'm an IT student and TechLab Assistant at the BYU-Pathway Global Education Center in Brazzaville, where I keep the computers, peripherals and network ready for students and instructors. When something breaks, I reproduce the problem, find the root cause, fix it and document it so it doesn't happen again.",
-      "With The Lord's Hands Foundation, I helped refurbish donated computers for several cities, from inventory and hardware repair to procurement recommendations. That work widened access to technology and learning.",
+      "With The Lord's Hands Foundation, I helped refurbish donated computers for several cities, from inventory and hardware repair to procurement recommendations.",
       "I also founded and lead a Cybersecurity and AI Club, where students learn by doing through TryHackMe and HackTheBox workshops, Python projects and machine learning exercises.",
       "I hold a Technical Support Engineer certificate from Ensign College and am completing its IT Professional certificate in cloud, Linux, databases, networking and cybersecurity.",
       "I'm working toward graduate study at Carnegie Mellon University Africa, so I can build reliable technology and open the field to more young Africans.",
@@ -67,14 +65,14 @@ export const site: Site = {
     email: "btiabatantouboubote@outlook.com",
     github: "https://github.com/leibniztech",
     linkedin: "https://www.linkedin.com/in/beni-serge-tiabatantou-boubote-02bab82bb",
-    photo: { src: "[PHOTO]", alt: "Portrait of Beni-serge T.Boubote" },
+    photo: { src: "[PHOTO]", alt: "Portrait of Beni-serge Tiabatantou Boubote" },
     resumeUrl: "[RESUME URL]",
     introVideo: { src: "[INTRO VIDEO]", poster: "[VIDEO POSTER]" },
   },
 
   experience: [
     {
-      role: "TechLab and Technology assistant",
+      role: "TechLab and Technology Assistant",
       organization: "Global Education Center (BYU-Pathway), Brazzaville",
       type: "job",
       start: "2026-07",
@@ -84,7 +82,7 @@ export const site: Site = {
       highlights: [
         "Grew regular attendance from 15 to 35 students (+133%), using Skedda and Excel to track bookings and attendance.",
         "Raised regular female attendance from 2 to 10 students, the highest in the history of the Brazzaville TechLab.",
-        "Helped expand the center from 25 to 80 workstations to support growing student numbers, working under the GEC Technology Coordinator.",
+        "Helped expand the center from 25 to 80 workstations to support growing student numbers.",
       ],
       photos: [
         {
@@ -103,9 +101,9 @@ export const site: Site = {
       start: "2026-06",
       end: "present",
       description:
-        "I volunteer with a GEC TechLab IT team that gives donated computers a second life. Our work widens access to technology and learning. Here is what we have accomplished so far:",
+        "I volunteer with a GEC TechLab IT team that repairs donated computers. Students use them for their online studies. Here is what we have accomplished so far:",
       highlights: [
-        "Helped donate over 200 computers to BYU-Pathway students for their online studies, under the supervision of The Lord's Hands Foundation representative.",
+        "Helped donate over 200 computers to BYU-Pathway students, under the supervision of The Lord's Hands Foundation representative.",
         "Provided technical support for more than 100 computers, including inventory, hardware repair and preventive maintenance.",
         "Tracked more than 100 students for follow-up after the donation, using computer serial numbers, Gemini AI and Excel Online.",
         "Prepared computers for distribution to several cities and delivered an executive summary with procurement recommendations.",
@@ -191,13 +189,13 @@ export const site: Site = {
       start: "[START]",
       end: "present",
       description:
-        "Founded and lead a student community focused on practical, hands-on learning in cybersecurity and AI. Direct a structured leadership team across executive, operational and technical roles to keep the club well run and accountable.",
+        "I founded this student club and lead it with a team covering executive, operational and technical roles. We learn cybersecurity and AI by practicing.",
       impact: [
-        "Strategic Leadership: Set the club's vision and direction, and oversee a clear leadership structure across executive, operational and technical teams",
-        "Cybersecurity Training: Organize hands-on workshops on TryHackMe and HackTheBox covering penetration testing and network security",
-        "Applied AI Development: Guide members through Python projects and machine learning exercises to build practical AI skills",
-        "Collaboration & Knowledge Sharing: Promote teamwork, documentation and knowledge sharing across teams",
-        "Representation & Mentorship: Represent the club in academic and professional settings, and help members prepare for graduate study, scholarships and careers",
+        "Set the club's direction and get members to document and share what they learn",
+        "Organize workshops on TryHackMe and HackTheBox covering penetration testing and network security",
+        "Guide members through Python projects and machine learning exercises",
+        "Represent the club in academic and professional settings",
+        "Help members prepare for graduate study, scholarships and careers",
       ],
       photos: [
         {
@@ -265,7 +263,7 @@ export const site: Site = {
 
   labels: {
     present: "Present",
-    newTab: "(opens in a new tab)",
+    newTab: "opens in a new tab",
     backToTop: "Back to top",
     hero: {
       projectsCta: "View projects",
@@ -282,10 +280,10 @@ export const site: Site = {
       all: "All",
       tags: { web: "Web" },
       code: "View code",
+      video: "Watch on YouTube",
       demo: "Live demo",
       empty: "No projects with this tag yet.",
     },
-    leadership: { impact: "Impact" },
     certifications: {
       earned: "Earned",
       expires: "Expires",
