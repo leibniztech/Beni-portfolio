@@ -86,6 +86,14 @@ export const site: Site = {
         "Raised regular female attendance from 2 to 10 students, the highest in the history of the Brazzaville TechLab.",
         "Helped expand the center from 25 to 80 workstations to support growing student numbers, working under the GEC Technology Coordinator.",
       ],
+      photos: [
+        {
+          src: "/photos/techlab-computer-repair.jpg",
+          alt: "Three people lean over an open desktop computer at the TechLab, working on the parts inside.",
+          width: 1200,
+          height: 1600,
+        },
+      ],
     },
     {
       role: "Technical support volunteer",
@@ -100,6 +108,14 @@ export const site: Site = {
         "Provided technical support for more than 100 computers, including inventory, hardware repair and preventive maintenance.",
         "Tracked more than 100 students for follow-up after the donation, using computer serial numbers, Gemini AI and Excel Online.",
         "Prepared computers for distribution to several cities and delivered an executive summary with procurement recommendations.",
+      ],
+      photos: [
+        {
+          src: "/photos/lords-hands-laptop-donation.jpg",
+          alt: "A large group holding laptops beside a banner that reads The Lord's Hands NGO, Impacting Lives.",
+          width: 1000,
+          height: 750,
+        },
       ],
     },
   ],
@@ -180,6 +196,14 @@ export const site: Site = {
         "Applied AI Development: Guide members through Python projects and machine learning exercises to build practical AI skills",
         "Collaboration & Knowledge Sharing: Promote teamwork, documentation and knowledge sharing across teams",
         "Representation & Mentorship: Represent the club in academic and professional settings, and help members prepare for graduate study, scholarships and careers",
+      ],
+      photos: [
+        {
+          src: "/photos/cybersecurity-ai-club-python-session.jpg",
+          alt: "Club members around a table with laptops, following Python code on a wall screen.",
+          width: 1600,
+          height: 1200,
+        },
       ],
     },
   ],

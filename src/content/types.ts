@@ -28,6 +28,12 @@ export type Img = {
   alt: string;
 };
 
+/** An image shown at its own shape. Width and height are the file's real pixels. */
+export type Photo = Img & {
+  width: number;
+  height: number;
+};
+
 export type Link = {
   label: string;
   href: string;
@@ -78,7 +84,7 @@ export type ExperienceItem = {
   description: string;
   /** The bullet points under the description in Notion. */
   highlights?: string[];
-  photos?: Img[];
+  photos?: Photo[];
 };
 
 /* ---- Notion: Projects ---- */
@@ -110,7 +116,7 @@ export type LeadershipItem = {
   description: string;
   /** The bullet points in Notion's Impact field. */
   impact: string[];
-  photos?: Img[];
+  photos?: Photo[];
   videoUrl?: string;
 };
 

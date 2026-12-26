@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
+import { PhotoStack } from "@/components/ui/PhotoStack";
 import { formatRange } from "@/lib/content";
 
 export function Leadership() {
@@ -11,6 +12,11 @@ export function Leadership() {
       <ul className="mt-12 grid gap-7 md:grid-cols-2">
         {leadership.map((item) => (
           <Card key={`${item.role}-${item.organization}`}>
+            <PhotoStack
+              photos={item.photos}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="mb-6"
+            />
             <p className="font-mono text-sm text-muted">
               {formatRange(item.start, item.end, labels.present)}
             </p>
