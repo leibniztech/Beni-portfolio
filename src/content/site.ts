@@ -49,7 +49,7 @@ export const site: Site = {
   },
 
   profile: {
-    fullName: "Beni-serge T.Boubote",
+    fullName: "Beni-serge Tiabatantou Boubote",
     headline:
       "Information Technology Student | TechLab Assistant | Founder, Cybersecurity & AI Club",
     focusAreas: ["Software engineering", "AI", "Cloud", "Cybersecurity"],
@@ -114,7 +114,7 @@ export const site: Site = {
         {
           src: "/photos/lords-hands-laptop-donation.jpg",
           alt: "A large group holding laptops beside a banner that reads The Lord's Hands NGO, Impacting Lives.",
-          caption: "Laptop donation with The Lord's Hands",
+          caption: "Donated computers handed out with The Lord's Hands Foundation",
           width: 1000,
           height: 750,
         },
