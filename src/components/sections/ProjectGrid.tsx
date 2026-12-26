@@ -92,8 +92,8 @@ export function ProjectGrid({ projects, labels }: Props) {
                     </li>
                   ))}
                 </ul>
-                {(project.githubUrl || project.demoUrl) && (
-                  <div className="mt-auto flex gap-5 pt-6 text-sm">
+                {(project.githubUrl || project.demoUrl || project.videoUrl) && (
+                  <div className="mt-auto flex flex-wrap gap-x-5 pt-6 text-sm">
                     {project.githubUrl && (
                       <TextLink href={project.githubUrl}>
                         {labels.code}
@@ -101,6 +101,9 @@ export function ProjectGrid({ projects, labels }: Props) {
                     )}
                     {project.demoUrl && (
                       <TextLink href={project.demoUrl}>{labels.demo}</TextLink>
+                    )}
+                    {project.videoUrl && (
+                      <TextLink href={project.videoUrl}>{labels.video}</TextLink>
                     )}
                   </div>
                 )}

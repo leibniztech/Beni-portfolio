@@ -130,6 +130,7 @@ export const site: Site = {
       tag: "web",
       stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       githubUrl: "https://github.com/leibniztech/Beni-portfolio",
+      videoUrl: "[YOUTUBE LINK]",
     },
   ],
 
@@ -282,6 +283,7 @@ export const site: Site = {
       all: "All",
       tags: { web: "Web" },
       code: "View code",
+      video: "Watch on YouTube",
       demo: "Live demo",
       empty: "No projects with this tag yet.",
     },

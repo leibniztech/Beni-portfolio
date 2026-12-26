@@ -99,6 +99,8 @@ export type Project = {
   stack: string[];
   githubUrl?: string;
   demoUrl?: string;
+  /** YouTube link ("video demo" in Notion). A [PLACEHOLDER] shows it faded. */
+  videoUrl?: string;
   image?: Img;
 };
 
@@ -177,6 +179,7 @@ export type UiLabels = {
     all: string;
     tags: Record<ProjectTag, string>;
     code: string;
+    video: string;
     demo: string;
     empty: string;
   };
