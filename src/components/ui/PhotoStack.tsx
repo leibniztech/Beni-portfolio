@@ -8,22 +8,24 @@ type Props = {
   className?: string;
 };
 
-/** Photos at their own shape, one under the other. Renders nothing without photos. */
+/** Captioned photos at their own shape, one under the other. Renders nothing without photos. */
 export function PhotoStack({ photos, sizes, className = "" }: Props) {
   if (!photos || photos.length === 0) return null;
 
   return (
     <div className={`space-y-4 ${className}`}>
       {photos.map((photo) => (
-        <Image
-          key={photo.src}
-          src={photo.src}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          sizes={sizes}
-          className="h-auto w-full rounded-2xl"
-        />
+        <figure key={photo.src}>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes={sizes}
+            className="h-auto w-full rounded-2xl"
+          />
+          <figcaption className="mt-2 text-sm text-muted">{photo.caption}</figcaption>
+        </figure>
       ))}
     </div>
   );

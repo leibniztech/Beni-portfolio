@@ -90,6 +90,7 @@ export const site: Site = {
         {
           src: "/photos/techlab-computer-repair.jpg",
           alt: "Three people lean over an open desktop computer at the TechLab, working on the parts inside.",
+          caption: "Repairing a computer in the TechLab",
           width: 1200,
           height: 1600,
         },
@@ -113,6 +114,7 @@ export const site: Site = {
         {
           src: "/photos/lords-hands-laptop-donation.jpg",
           alt: "A large group holding laptops beside a banner that reads The Lord's Hands NGO, Impacting Lives.",
+          caption: "Laptop donation with The Lord's Hands",
           width: 1000,
           height: 750,
         },
@@ -201,6 +203,7 @@ export const site: Site = {
         {
           src: "/photos/cybersecurity-ai-club-python-session.jpg",
           alt: "Club members around a table with laptops, following Python code on a wall screen.",
+          caption: "Python session at the club",
           width: 1600,
           height: 1200,
         },
@@ -223,6 +226,7 @@ export const site: Site = {
         {
           src: "/photos/ensign-technical-support-engineer-certificate.png",
           alt: "Ensign College certificate awarded to Beni-Serge Tiabatantou Boubote for the Technical Support Engineer program, dated April 18, 2026.",
+          caption: "My Technical Support Engineer certificate",
           width: 990,
           height: 718,
         },

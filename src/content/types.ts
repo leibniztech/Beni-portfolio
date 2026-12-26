@@ -30,6 +30,7 @@ export type Img = {
 
 /** An image shown at its own shape. Width and height are the file's real pixels. */
 export type Photo = Img & {
+  caption: string;
   width: number;
   height: number;
 };
