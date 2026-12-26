@@ -12,9 +12,9 @@ export function Education() {
         {education.map((item) => (
           <li
             key={`${item.school}-${item.program}`}
-            className="grid gap-3 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[13rem_minmax(0,1fr)_24rem]"
+            className="reveal grid gap-3 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[13rem_minmax(0,1fr)_24rem]"
           >
-            <p className="self-start justify-self-start rounded-full border-2 border-foreground bg-(--tone) px-2.5 py-0.5 font-mono text-xs font-semibold">
+            <p className="self-start rounded-full border-2 border-foreground bg-(--tone) px-2.5 py-0.5 text-xs font-semibold font-mono">
               {formatRange(item.start, item.end, labels.present)}
             </p>
             <div>

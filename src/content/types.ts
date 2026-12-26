@@ -48,6 +48,8 @@ export type NavItem = {
 /** Heading copy for one section. */
 export type SectionCopy = {
   title: string;
+  /** One word of the title, set in the accent italic. Must appear in the title. */
+  emphasis?: string;
   intro?: string;
 };
 
@@ -97,8 +99,6 @@ export type Project = {
   stack: string[];
   githubUrl?: string;
   demoUrl?: string;
-  /** The project's YouTube video: "video demo" in Notion. */
-  videoUrl?: string;
   image?: Img;
 };
 
@@ -177,10 +177,10 @@ export type UiLabels = {
     all: string;
     tags: Record<ProjectTag, string>;
     code: string;
-    video: string;
     demo: string;
     empty: string;
   };
+  leadership: { impact: string };
   certifications: { earned: string; expires: string; credential: string };
   blog: { minutesRead: string; readPost: string };
   contact: { emailCta: string };

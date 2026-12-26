@@ -76,7 +76,7 @@ export function TextLink({
   const external = /^https?:\/\//.test(href);
   const arrow = external ? "out" : href.startsWith("#") ? "down" : "right";
   const newTab = external && (
-    <span className="sr-only"> ({site.labels.newTab})</span>
+    <span className="sr-only"> {site.labels.newTab}</span>
   );
   const linkProps = external
     ? { target: "_blank", rel: "noopener noreferrer" }

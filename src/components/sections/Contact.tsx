@@ -20,7 +20,7 @@ export function Contact() {
           ))}
         </ul>
       </div>
-      <p className="mt-6 break-all text-background/70">{contact.email}</p>
+      <p className="mt-6 font-mono text-sm break-all text-background/70">{contact.email}</p>
     </Section>
   );
 }
