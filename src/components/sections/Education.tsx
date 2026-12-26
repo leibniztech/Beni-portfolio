@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { PhotoStack } from "@/components/ui/PhotoStack";
 import { Section } from "@/components/ui/Section";
 import { formatRange } from "@/lib/content";
 
@@ -11,7 +12,7 @@ export function Education() {
         {education.map((item) => (
           <li
             key={`${item.school}-${item.program}`}
-            className="reveal grid gap-3 py-7 md:grid-cols-[13rem_1fr] md:gap-8"
+            className="reveal grid gap-3 py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[13rem_minmax(0,1fr)_24rem]"
           >
             <p className="self-start rounded-full border-2 border-foreground bg-(--tone) px-2.5 py-0.5 text-xs font-semibold font-mono">
               {formatRange(item.start, item.end, labels.present)}
@@ -29,6 +30,11 @@ export function Education() {
                 </ul>
               )}
             </div>
+            <PhotoStack
+              photos={item.photos}
+              sizes="(min-width: 1024px) 24rem, (min-width: 768px) 28rem, 100vw"
+              className="mt-3 max-w-md md:col-start-2 lg:col-start-3 lg:mt-0 lg:max-w-none"
+            />
           </li>
         ))}
       </ul>

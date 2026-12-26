@@ -129,6 +129,7 @@ export type EducationItem = {
   end: MonthText | "present";
   graduation?: MonthText;
   highlights: string[];
+  photos?: Photo[];
 };
 
 /* ---- Notion: Certifications ---- */

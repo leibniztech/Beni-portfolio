@@ -219,6 +219,14 @@ export const site: Site = {
       highlights: [
         "Coursework: Foundations of Applied Programming, PC Hardware Technician, Introduction to Information Technology, Cloud Server Administration, Networking Fundamentals",
       ],
+      photos: [
+        {
+          src: "/photos/ensign-technical-support-engineer-certificate.png",
+          alt: "Ensign College certificate awarded to Beni-Serge Tiabatantou Boubote for the Technical Support Engineer program, dated April 18, 2026.",
+          width: 990,
+          height: 718,
+        },
+      ],
     },
     {
       school: "Ensign College | BYU-Pathway Worldwide",
